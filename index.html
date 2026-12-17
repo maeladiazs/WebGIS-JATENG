@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebGIS Jateng | Beranda</title>
+    <link rel="icon" type="image/png" href="../image/logo.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+    <div id="opening-screen">
+        <div class="opening-content">
+
+            <img src="image/logo.png"
+                 alt="Logo WebGIS JATENG"
+                 class="opening-logo">
+
+            <h1>WEBGIS JATENG</h1>
+            <p>Sistem Informasi Geografis Provinsi Jawa Tengah</p>
+
+            <div class="opening-loading">
+                <span></span>
+            </div>
+
+            <div class="opening-caption">
+                Mempersiapkan peta digital...
+            </div>
+
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-container">
+
+            <a href="index.html" class="logo">
+                <img src="image/logo.png" alt="Logo WebGIS JATENG">
+                <span>WebGIS JATENG</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
+                ☰
+            </button>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html" class="active">BERANDA</a>
+                <a href="pages/tentang.html">TENTANG</a>
+                <a href="pages/peta.html">PETA DIGITAL</a>
+                <a href="pages/data.html">DATA</a>
+                <a href="pages/grafik.html">GRAFIK & KORELASI</a>
+                <a href="pages/kontak.html">KONTAK</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <div class="hero-container container">
+
+                <!-- BAGIAN KIRI -->
+                <div class="hero-content">
+
+                    <span class="hero-label">
+                        SISTEM INFORMASI GEOGRAFIS
+                    </span>
+
+                    <h1>
+                        WEBGIS<br>
+                        JAWA TENGAH
+                    </h1>
+
+                    <p class="hero-description">
+                        Analisis Spasial dan Korelasi UMK dengan Jumlah
+                        Industri dan Jumlah Tenaga Kerja di Provinsi
+                        Jawa Tengah Menggunakan Sistem Informasi Geografis.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="pages/peta.html" class="btn btn-primary">
+                            LIHAT PETA
+                        </a>
+
+                        <a href="pages/tentang.html" class="btn btn-secondary">
+                            PELAJARI
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- BAGIAN KANAN -->
+                <div class="hero-image">
+
+                    <div class="image-decoration"></div>
+
+                    <div class="map-card">
+                        <img src="image/petajateng.png" alt="Peta Provinsi Jawa Tengah">
+
+                        <span class="map-chip chip-1"><i>💰</i> UMK</span>
+                        <span class="map-chip chip-2"><i>🏭</i> Industri</span>
+                        <span class="map-chip chip-3"><i>👷</i> Tenaga Kerja</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ORNAMEN -->
+            <div class="circle-decoration circle-one"></div>
+            <div class="circle-decoration circle-two"></div>
+
+            <div class="hero-bottom container">
+                <span>DATA SPASIAL • UMK • INDUSTRI • TENAGA KERJA</span>
+                <span>JELAJAHI JAWA TENGAH ↓</span>
+            </div>
+
+        </section>
+
+        <!-- RINGKASAN ANGKA -->
+        <section class="stats container">
+            <div class="stat-item"><strong>35</strong><span>Kabupaten/Kota</span></div>
+            <div class="stat-item"><strong>3</strong><span>Variabel Penelitian</span></div>
+            <div class="stat-item"><strong>3</strong><span>Peta Tematik</span></div>
+            <div class="stat-item"><strong>2025</strong><span>Periode Data</span></div>
+        </section>
+
+        <!-- PITA BERJALAN -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <span>DATA SPASIAL</span><b>◆</b><span>UMK 2025</span><b>◆</b>
+                <span>JUMLAH INDUSTRI</span><b>◆</b><span>TENAGA KERJA</span><b>◆</b>
+                <span>35 KABUPATEN/KOTA</span><b>◆</b><span>ANALISIS KORELASI</span><b>◆</b>
+                <span>DATA SPASIAL</span><b>◆</b><span>UMK 2025</span><b>◆</b>
+                <span>JUMLAH INDUSTRI</span><b>◆</b><span>TENAGA KERJA</span><b>◆</b>
+                <span>35 KABUPATEN/KOTA</span><b>◆</b><span>ANALISIS KORELASI</span><b>◆</b>
+            </div>
+        </div>
+
+        <!-- SECTION PENGENALAN -->
+        <section class="introduction container">
+
+            <div class="section-heading">
+                <span class="section-label">TENTANG WEBGIS</span>
+
+                <h2>
+                    Mengenal Kondisi Ekonomi
+                    Wilayah Jawa Tengah
+                </h2>
+
+                <p>
+                    WebGIS ini dikembangkan untuk menyajikan informasi
+                    persebaran Upah Minimum Kabupaten/Kota (UMK),
+                    jumlah industri, dan jumlah tenaga kerja di
+                    Provinsi Jawa Tengah melalui visualisasi peta digital.
+                </p>
+            </div>
+
+            <div class="feature-container">
+
+                <div class="feature-card">
+                    <div class="feature-icon">⌖</div>
+                    <h3>Peta Digital</h3>
+                    <p>
+                        Menampilkan persebaran UMK, jumlah industri,
+                        dan tenaga kerja berdasarkan wilayah.
+                    </p>
+                    <a href="pages/peta.html">Lihat Peta →</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">▤</div>
+                    <h3>Data Wilayah</h3>
+                    <p>
+                        Menyajikan informasi data dari 35
+                        kabupaten/kota di Jawa Tengah.
+                    </p>
+                    <a href="pages/data.html">Lihat Data →</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⌁</div>
+                    <h3>Grafik &amp; Korelasi</h3>
+                    <p>
+                        Menyajikan gambaran pola persebaran
+                        dan hubungan antarvariabel penelitian.
+                    </p>
+                    <a href="pages/grafik.html">Lihat Grafik →</a>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TIGA VARIABEL -->
+        <section class="variabel container">
+            <div class="section-heading">
+                <span class="section-label">VARIABEL PENELITIAN</span>
+                <h2>Tiga Indikator yang Dianalisis</h2>
+                <p>
+                    Setiap variabel ditampilkan sebagai peta tematik
+                    dan dihubungkan melalui analisis korelasi.
+                </p>
+            </div>
+
+            <div class="variabel-grid">
+
+                <article class="variabel-card v-umk">
+                    <span class="variabel-num">01</span>
+                    <div class="variabel-icon">💰</div>
+                    <h3>UMK</h3>
+                    <p>
+                        Upah Minimum Kabupaten/Kota pada setiap wilayah,
+                        dikelompokkan dari kategori rendah hingga tinggi.
+                    </p>
+                    <a href="pages/peta.html">Lihat Peta UMK →</a>
+                </article>
+
+                <article class="variabel-card v-industri">
+                    <span class="variabel-num">02</span>
+                    <div class="variabel-icon">🏭</div>
+                    <h3>Jumlah Industri</h3>
+                    <p>
+                        Sebaran jumlah industri di tiap kabupaten/kota
+                        untuk melihat wilayah yang menjadi pusat kegiatan industri.
+                    </p>
+                    <a href="pages/peta.html">Lihat Peta Industri →</a>
+                </article>
+
+                <article class="variabel-card v-kerja">
+                    <span class="variabel-num">03</span>
+                    <div class="variabel-icon">👷</div>
+                    <h3>Tenaga Kerja</h3>
+                    <p>
+                        Jumlah tenaga kerja berdasarkan wilayah sebagai
+                        pembanding terhadap UMK dan jumlah industri.
+                    </p>
+                    <a href="pages/peta.html">Lihat Peta Tenaga Kerja →</a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ALUR PENELITIAN -->
+<section class="alur">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-label">ALUR PENELITIAN</span>
+            <h2>Dari Data Mentah Menjadi Peta Digital</h2>
+            <p>Enam tahap utama dalam pengembangan WebGIS Jateng.</p>
+        </div>
+
+        <div class="tahap-grid">
+            <div class="tahap-card">
+                <span class="tahap-nomor">1</span>
+                <h3>Pengumpulan Data</h3>
+                <p>Mengumpulkan data UMK, jumlah industri, tenaga kerja, dan batas wilayah.</p>
+            </div>
+
+            <div class="tahap-card">
+                <span class="tahap-nomor">2</span>
+                <h3>Integrasi Data SIG</h3>
+                <p>Menggabungkan data atribut dengan data spasial kabupaten/kota.</p>
+            </div>
+
+            <div class="tahap-card">
+                <span class="tahap-nomor">3</span>
+                <h3>Pembuatan Peta dengan QGIS</h3>
+                <p>Menyusun peta tematik untuk setiap variabel penelitian.</p>
+            </div>
+
+            <div class="tahap-card">
+                <span class="tahap-nomor">4</span>
+                <h3>Korelasi Nonspasial</h3>
+                <p>Menguji hubungan statistik UMK dengan jumlah industri dan tenaga kerja.</p>
+            </div>
+
+            <div class="tahap-card">
+                <span class="tahap-nomor">5</span>
+                <h3>Analisis Spasial</h3>
+                <p>Membaca pola persebaran dan keterkaitan antarwilayah pada peta.</p>
+            </div>
+
+            <div class="tahap-card">
+                <span class="tahap-nomor">6</span>
+                <h3>Pengembangan WebGIS Jateng</h3>
+                <p>Menyajikan peta, tabel, dan grafik dalam bentuk website interaktif.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+        <!-- AJAKAN -->
+        <section class="home-cta container">
+            <div class="home-cta-content">
+                <span class="section-label">MULAI JELAJAH</span>
+                <h2>Ingin tahu latar belakang penelitian ini?</h2>
+                <p>
+                    Baca tujuan, ruang lingkup, metode, dan sumber data
+                    yang digunakan dalam WebGIS Jateng.
+                </p>
+                <a href="pages/tentang.html" class="btn btn-primary">BACA TENTANG PENELITIAN</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>
+                © 2026 WebGIS Jateng.
+                Analisis Spasial dan Korelasi UMK Provinsi Jawa Tengah.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener("load", function () {
+            setTimeout(function () {
+                const opening = document.getElementById("opening-screen");
+                if (!opening) return;
+
+                opening.classList.add("hide");
+
+                setTimeout(function () {
+                    opening.remove();
+                }, 800);
+
+            }, 3000);
+        });
+    </script>
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>

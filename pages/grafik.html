@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Grafik & Korelasi | WebGIS Jateng</title>
+    <link rel="icon" type="image/png" href="../image/logo.png">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/grafik.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="container nav-container">
+
+        <a href="../index.html" class="logo">
+            <img src="../image/logo.png" alt="Logo WebGIS JATENG">
+            <span>WebGIS JATENG</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" type="button">
+            ☰
+        </button>
+
+        <nav class="nav-menu" id="navMenu">
+            <a href="../index.html">BERANDA</a>
+            <a href="tentang.html">TENTANG</a>
+            <a href="peta.html">PETA DIGITAL</a>
+            <a href="data.html">DATA</a>
+            <a href="grafik.html" class="active">GRAFIK & KORELASI</a>
+            <a href="kontak.html">KONTAK</a>
+        </nav>
+
+    </div>
+</header>
+
+
+<!-- KONTEN UTAMA -->
+<main class="grafik-page">
+
+    <!-- HERO -->
+    <section class="grafik-hero">
+        <div class="grafik-hero-content">
+
+            <span class="grafik-label">
+                VISUALISASI DATA
+            </span>
+
+            <h1>Grafik & Korelasi</h1>
+
+            <p>
+                Visualisasi perbandingan Upah Minimum Kabupaten/Kota (UMK),
+                jumlah industri, dan jumlah tenaga kerja di Provinsi Jawa Tengah.
+            </p>
+
+        </div>
+    </section>
+
+
+    <section class="grafik-container">
+
+        <!-- HEADING -->
+        <div class="grafik-heading">
+            <div>
+                <h2>Visualisasi Data Wilayah</h2>
+
+                <p>
+                    Perbandingan data dari 35 kabupaten/kota di Jawa Tengah.
+                </p>
+            </div>
+        </div>
+
+
+        <!-- RINGKASAN DATA -->
+        <div class="grafik-summary">
+
+            <div class="grafik-summary-card">
+                <span>Total Wilayah</span>
+                <h3>35</h3>
+                <small>Kabupaten/Kota</small>
+            </div>
+
+            <div class="grafik-summary-card">
+                <span>Variabel Data</span>
+                <h3>3</h3>
+                <small>UMK, Industri, Tenaga Kerja</small>
+            </div>
+
+            <div class="grafik-summary-card">
+                <span>Analisis Korelasi</span>
+                <h3>2</h3>
+                <small>Hubungan antarvariabel</small>
+            </div>
+
+        </div>
+
+
+        <!-- KARTU GRAFIK -->
+        <div class="grafik-card">
+
+            <div class="grafik-card-header">
+                <div>
+                    <h3>Visualisasi Grafik</h3>
+                    <p>
+                        Pilih jenis grafik yang ingin ditampilkan.
+                    </p>
+                </div>
+            </div>
+
+
+            <!-- DROPDOWN -->
+            <div class="grafik-filter">
+
+                <label for="pilihGrafik">
+                    Pilih Grafik
+                </label>
+
+                <select id="pilihGrafik">
+
+                    <option value="">
+                        -- Pilih Jenis Grafik --
+                    </option>
+
+                    <option value="umk">
+                        Perbandingan UMK
+                    </option>
+
+                    <option value="industri">
+                        Jumlah Industri
+                    </option>
+
+                    <option value="tenaga">
+                        Jumlah Tenaga Kerja
+                    </option>
+
+                    <option value="korelasiIndustri">
+                        Korelasi UMK dengan Jumlah Industri
+                    </option>
+
+                    <option value="korelasiTenaga">
+                        Korelasi UMK dengan Jumlah Tenaga Kerja
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- AREA GRAFIK -->
+            <div
+                id="areaGrafik"
+                class="area-grafik"
+                style="display: none;"
+            >
+
+                <div class="grafik-card-header">
+
+                    <div>
+                        <h3 id="judulGrafik">
+                            Grafik
+                        </h3>
+
+                        <p id="deskripsiGrafik"></p>
+                    </div>
+
+                    <span
+                        class="grafik-tag"
+                        id="labelGrafik"
+                    >
+                        GRAFIK
+                    </span>
+
+                </div>
+
+
+                <!-- CANVAS CHART -->
+                <div class="grafik-chart grafik-chart-tall">
+
+                    <canvas
+                        id="canvasGrafik"
+                        aria-label="Visualisasi grafik data UMK Jawa Tengah"
+                        role="img"
+                    ></canvas>
+
+                </div>
+
+
+                <!-- CATATAN GRAFIK -->
+                <p
+                    class="grafik-note"
+                    id="catatanGrafik"
+                ></p>
+
+            </div>
+
+
+            <!-- PESAN AWAL -->
+            <div
+                id="pesanGrafik"
+                class="pesan-grafik"
+            >
+
+                <p>
+                    Silakan pilih jenis grafik terlebih dahulu.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- INFORMASI -->
+        <div class="grafik-information">
+
+            <h3>Informasi Grafik</h3>
+
+            <p>
+                Grafik batang digunakan untuk membandingkan nilai setiap
+                variabel pada 35 kabupaten/kota. Diagram lingkaran menunjukkan
+                distribusi jumlah industri dan tenaga kerja berdasarkan
+                kelompok UMK. Kekuatan hubungan antarvariabel dinyatakan
+                dengan koefisien korelasi Pearson (r), yang tidak menunjukkan
+                hubungan sebab-akibat.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+ <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>
+                © 2026 WebGIS Jateng.
+                Analisis Spasial dan Korelasi UMK Provinsi Jawa Tengah.
+            </p>
+        </div>
+    </footer>
+
+<!-- JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/grafik.js"></script>
+
+</body>
+</html>

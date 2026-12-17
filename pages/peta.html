@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta Digital | WebGIS JATENG</title>
+    <link rel="icon" type="image/png" href="../image/logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/peta.css">
+
+    <!-- Susunan 5 tombol peta -->
+    <style>
+        .map-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="container nav-container">
+
+        <a href="../index.html" class="logo">
+            <img src="../image/logo.png" alt="Logo WebGIS JATENG">
+            <span>WebGIS JATENG</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+
+        <nav class="nav-menu" id="navMenu">
+            <a href="../index.html">BERANDA</a>
+            <a href="tentang.html">TENTANG</a>
+            <a href="peta.html" class="active">PETA DIGITAL</a>
+            <a href="data.html">DATA</a>
+            <a href="grafik.html">GRAFIK &amp; KORELASI</a>
+            <a href="kontak.html">KONTAK</a>
+        </nav>
+
+    </div>
+</header>
+
+<main class="peta-page">
+
+    <!-- HEADER HALAMAN -->
+    <section class="page-hero">
+        <div class="container">
+            <span>PETA TEMATIK INTERAKTIF</span>
+            <h1>Peta Digital Jawa Tengah</h1>
+            <p>
+                Visualisasi persebaran UMK, jumlah industri, jumlah tenaga
+                kerja, serta korelasinya pada 35 kabupaten/kota tahun 2025.
+            </p>
+        </div>
+    </section>
+
+    <div class="container">
+
+        <!-- PILIHAN PETA -->
+        <div class="map-selector">
+
+            <button class="map-option active"
+                    data-map="umk"
+                    data-title="Peta Persebaran UMK"
+                    data-description="Peta ini menunjukkan klasifikasi Upah Minimum Kabupaten/Kota di Provinsi Jawa Tengah tahun 2025.">
+                <span class="map-icon">💰</span>
+                <span>
+                    <strong>Peta UMK</strong>
+                    <small>Upah Minimum Kabupaten/Kota</small>
+                </span>
+            </button>
+
+            <button class="map-option"
+                    data-map="industri"
+                    data-title="Peta Persebaran Jumlah Industri"
+                    data-description="Peta ini menunjukkan klasifikasi jumlah industri pada setiap kabupaten/kota di Provinsi Jawa Tengah.">
+                <span class="map-icon">🏭</span>
+                <span>
+                    <strong>Peta Jumlah Industri</strong>
+                    <small>Jumlah industri tiap wilayah</small>
+                </span>
+            </button>
+
+            <button class="map-option"
+                    data-map="tenaga-kerja"
+                    data-title="Peta Persebaran Tenaga Kerja"
+                    data-description="Peta ini menunjukkan klasifikasi jumlah tenaga kerja pada setiap kabupaten/kota di Provinsi Jawa Tengah.">
+                <span class="map-icon">👷</span>
+                <span>
+                    <strong>Peta Tenaga Kerja</strong>
+                    <small>Jumlah tenaga kerja tiap wilayah</small>
+                </span>
+            </button>
+
+            <button class="map-option"
+                    data-map="korelasi-industri"
+                    data-title="Peta Korelasi UMK dengan Jumlah Industri"
+                    data-description="Peta ini menunjukkan hubungan spasial antara UMK dan jumlah industri pada setiap kabupaten/kota di Provinsi Jawa Tengah tahun 2025.">
+                <span class="map-icon">📈</span>
+                <span>
+                    <strong>Korelasi UMK &amp; Industri</strong>
+                    <small>Hubungan UMK dengan jumlah industri</small>
+                </span>
+            </button>
+
+            <button class="map-option"
+                    data-map="korelasi-tenaga-kerja"
+                    data-title="Peta Korelasi UMK dengan Jumlah Tenaga Kerja"
+                    data-description="Peta ini menunjukkan hubungan spasial antara UMK dan jumlah tenaga kerja pada setiap kabupaten/kota di Provinsi Jawa Tengah tahun 2025.">
+                <span class="map-icon">📊</span>
+                <span>
+                    <strong>Korelasi UMK &amp; Tenaga Kerja</strong>
+                    <small>Hubungan UMK dengan tenaga kerja</small>
+                </span>
+            </button>
+
+        </div>
+
+        <!-- PANEL PETA -->
+        <div class="map-panel" id="mapPanel">
+
+            <div class="map-panel-header">
+                <h2 id="mapTitle">Peta Persebaran UMK</h2>
+
+                <div class="map-actions">
+                    <a class="btn-penuh" id="btnUnduh" href="../download/petaumk.png" download>⬇ Unduh Peta</a>
+                    <button class="btn-penuh" id="btnPenuh">⛶ Layar Penuh</button>
+                </div>
+            </div>
+
+            <iframe id="mapFrame"
+                    class="map-frame"
+                    src="../maps/PETA UMK/index.html"
+                    title="Peta Digital WebGIS Jawa Tengah"></iframe>
+
+        </div>
+
+        <!-- INFORMASI PETA -->
+        <div class="map-info">
+            <span>ℹ️</span>
+            <p>
+                <strong>Informasi Peta:</strong>
+                <span id="mapDescription">
+                    Peta ini menunjukkan klasifikasi Upah Minimum
+                    Kabupaten/Kota di Provinsi Jawa Tengah tahun 2025.
+                </span>
+            </p>
+        </div>
+
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>© 2026 WebGIS JATENG. Analisis Spasial dan Korelasi UMK Provinsi Jawa Tengah.</p>
+    </div>
+</footer>
+
+<script>
+    const mapOptions = document.querySelectorAll(".map-option");
+    const mapFrame = document.getElementById("mapFrame");
+    const mapTitle = document.getElementById("mapTitle");
+    const mapDescription = document.getElementById("mapDescription");
+    const btnUnduh = document.getElementById("btnUnduh");
+    const btnPenuh = document.getElementById("btnPenuh");
+
+    const mapFiles = {
+        "umk": "../maps/PETA UMK/index.html",
+        "industri": "../maps/PETA INDUSTRI/index.html",
+        "tenaga-kerja": "../maps/PETA TENAGA KERJA/index.html",
+        "korelasi-industri": "../maps/PETA KORELASI UMK DENGAN INDUSTRI/index.html",
+        "korelasi-tenaga-kerja": "../maps/PETA KORELASI UMK DENGAN TENAGA KERJA/index.html"
+    };
+
+    const downloadFiles = {
+        "umk": "../download/peta umk.png",
+        "industri": "../download/peta industri.png",
+        "tenaga-kerja": "../download/peta tenaga kerja.png",
+        "korelasi-industri": "../download/peta korelasi umk dengan industri.png",
+        "korelasi-tenaga-kerja": "../download/peta korelasi umk dengan tenaga kerja.png"
+    };
+
+    mapOptions.forEach(option => {
+        option.addEventListener("click", function () {
+            mapOptions.forEach(item => item.classList.remove("active"));
+            this.classList.add("active");
+
+            mapTitle.textContent = this.dataset.title;
+            mapDescription.textContent = this.dataset.description;
+            mapFrame.src = mapFiles[this.dataset.map];
+            btnUnduh.href = downloadFiles[this.dataset.map];
+        });
+    });
+
+    btnPenuh.addEventListener("click", function () {
+        if (document.fullscreenElement) {
+            document.exitFullscreen();
+        } else {
+            document.getElementById("mapPanel").requestFullscreen();
+        }
+    });
+
+    document.addEventListener("fullscreenchange", function () {
+        btnPenuh.textContent =
+            document.fullscreenElement ? "✕ Keluar" : "⛶ Layar Penuh";
+    });
+</script>
+
+<!-- Popup rapi: dipasang otomatis ke setiap peta -->
+<script>
+    (function () {
+        const bingkai = document.getElementById("mapFrame");
+        const alamat = new URL("../js/popup.js", window.location.href).href;
+
+        function pasangPopup() {
+            const dok = bingkai.contentDocument;
+            if (!dok || !dok.body || dok.URL === "about:blank") return;
+            if (dok.getElementById("popupRapi")) return;
+
+            const skrip = dok.createElement("script");
+            skrip.id = "popupRapi";
+            skrip.src = alamat;
+            dok.body.appendChild(skrip);
+        }
+
+        bingkai.addEventListener("load", pasangPopup);
+        if (bingkai.contentDocument && bingkai.contentDocument.readyState === "complete") {
+            pasangPopup();
+        }
+    })();
+</script>
+
+<script src="../js/main.js"></script>
+
+</body>
+</html>

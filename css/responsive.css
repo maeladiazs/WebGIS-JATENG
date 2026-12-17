@@ -1,0 +1,252 @@
+/* TABLET */
+
+
+@media (max-width: 992px) {
+    .hero-container {
+        gap: 35px;
+    }
+
+    .hero-content h1 {
+        font-size: 48px;
+    }
+
+    .image-decoration {
+        width: 330px;
+        height: 330px;
+    }
+
+    .map-card img {
+        height: 260px;
+    }
+
+    .nav-menu {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        height: 72px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        padding: 22px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+        background: #0b1730;
+        border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .nav-menu.show {
+        display: flex;
+    }
+
+    .nav-menu a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding-top: 72px;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 55px;
+        padding-top: 85px;
+        padding-bottom: 110px;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: 46px;
+        letter-spacing: -1.5px;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 13px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .map-card {
+        max-width: 460px;
+    }
+
+    .image-decoration {
+        width: 300px;
+        height: 300px;
+    }
+
+    .hero-bottom {
+        gap: 10px;
+        font-size: 7px;
+        letter-spacing: 0.7px;
+    }
+
+    .introduction {
+        padding-top: 75px;
+        padding-bottom: 75px;
+    }
+
+    .feature-container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .feature-card {
+        padding: 27px;
+    }
+
+    .feature-card p {
+        min-height: auto;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-label {
+        font-size: 8px;
+    }
+
+    .hero-description {
+        font-size: 12px;
+    }
+
+    .btn {
+        min-width: 125px;
+        padding: 14px 18px;
+        font-size: 9px;
+    }
+
+    .map-card img {
+        height: 220px;
+    }
+
+    .map-header {
+        font-size: 8px;
+    }
+
+    .hero-bottom {
+        font-size: 6px;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .section-heading p {
+        font-size: 12px;
+    }
+
+    .page-hero h1 {
+        font-size: 29px;
+    }
+
+    .content-card {
+        padding: 20px;
+    }
+}
+
+/* ===== ALUR PENELITIAN 6 TAHAP ===== */
+.alur {
+    height: auto;
+    min-height: 0;
+    padding: 80px 0;
+}
+
+.alur .tahap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+}
+
+.alur .tahap-card {
+    padding: 32px 24px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(125, 211, 252, 0.3);
+    border-radius: 18px;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.alur .tahap-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.alur .tahap-nomor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 20px;
+    border: 2px solid #7dd3fc;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.alur .tahap-card h3 {
+    margin: 0 0 10px;
+    color: #fff;
+    font-size: 18px;
+}
+
+.alur .tahap-card p {
+    margin: 0;
+    color: #cfe5ff;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Jarak antara alur dan kotak ajakan */
+.home-cta {
+    margin-top: 64px;
+    margin-bottom: 64px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .alur .tahap-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* HP */
+@media (max-width: 600px) {
+    .alur .tahap-grid {
+        grid-template-columns: 1fr;
+    }
+}

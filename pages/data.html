@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data | WebGIS JATENG</title>
+    <link rel="icon" type="image/png" href="../image/logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/data.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container nav-container">
+
+        <a href="../index.html" class="logo">
+            <img src="../image/logo.png" alt="Logo WebGIS JATENG">
+            <span>WebGIS JATENG</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+
+        <nav class="nav-menu" id="navMenu">
+            <a href="../index.html">BERANDA</a>
+            <a href="tentang.html">TENTANG</a>
+            <a href="peta.html">PETA DIGITAL</a>
+            <a href="data.html" class="active">DATA</a>
+            <a href="grafik.html">GRAFIK &amp; KORELASI</a>
+            <a href="kontak.html">KONTAK</a>
+        </nav>
+
+    </div>
+</header>
+
+<main class="dt">
+
+    <section class="dt-hero">
+        <div class="container">
+            <h1>Data Wilayah</h1>
+            <p>Informasi UMK, jumlah industri, dan tenaga kerja di 35 kabupaten/kota Jawa Tengah.</p>
+        </div>
+    </section>
+
+    <div class="container dt-isi">
+
+        <!-- CARI WILAYAH DAN PILIH DATA -->
+        <div class="dt-filter">
+            <div>
+                <label for="searchWilayah">⌕ Cari Wilayah</label>
+                <input type="text" id="searchWilayah" placeholder="Masukkan nama kabupaten/kota...">
+            </div>
+            <div>
+                <label for="pilihData">☷ Pilih Data</label>
+                <select id="pilihData">
+                    <option value="">-- Pilih Data --</option>
+                    <option value="umk">Data UMK</option>
+                    <option value="industri">Jumlah Industri</option>
+                    <option value="tenaga">Jumlah Tenaga Kerja</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- TABEL -->
+        <div class="dt-kartu">
+            <div class="dt-judul">
+                <h2 id="tableTitle">Data Kabupaten/Kota</h2>
+                <span id="dataCount"></span>
+            </div>
+
+            <div class="dt-gulir">
+                <table class="dt-tabel">
+                    <thead id="tableHead"></thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+ <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>
+                © 2026 WebGIS Jateng.
+                Analisis Spasial dan Korelasi UMK Provinsi Jawa Tengah.
+            </p>
+        </div>
+    </footer>
+
+<script>
+const DATA = [
+    {kab_kota:"Banjarnegara", umk:2170475, industri:2666, tenaga:31790},
+    {kab_kota:"Banyumas", umk:2338410, industri:12341, tenaga:148545},
+    {kab_kota:"Batang", umk:2534383, industri:3299, tenaga:61236},
+    {kab_kota:"Blora", umk:2238431, industri:2299, tenaga:6365},
+    {kab_kota:"Boyolali", umk:2396598, industri:6466, tenaga:168509},
+    {kab_kota:"Brebes", umk:2239802, industri:1083, tenaga:129974},
+    {kab_kota:"Cilacap", umk:2640248, industri:6345, tenaga:30675},
+    {kab_kota:"Demak", umk:2940716, industri:13643, tenaga:151825},
+    {kab_kota:"Grobogan", umk:2254090, industri:3574, tenaga:75672},
+    {kab_kota:"Jepara", umk:2610224, industri:7813, tenaga:290504},
+    {kab_kota:"Karanganyar", umk:2437110, industri:7692, tenaga:164101},
+    {kab_kota:"Kebumen", umk:2259874, industri:3583, tenaga:1808},
+    {kab_kota:"Kendal", umk:2783455, industri:7729, tenaga:101705},
+    {kab_kota:"Klaten", umk:2389873, industri:1588, tenaga:107336},
+    {kab_kota:"Kota Magelang", umk:2281230, industri:4767, tenaga:11034},
+    {kab_kota:"Kota Pekalongan", umk:2545138, industri:10517, tenaga:31572},
+    {kab_kota:"Kota Salatiga", umk:2533583, industri:2164, tenaga:68473},
+    {kab_kota:"Kota Semarang", umk:3454827, industri:7347, tenaga:331255},
+    {kab_kota:"Kota Surakarta", umk:2416560, industri:1487, tenaga:27216},
+    {kab_kota:"Kota Tegal", umk:2376684, industri:2219, tenaga:13945},
+    {kab_kota:"Kudus", umk:2680486, industri:5256, tenaga:373541},
+    {kab_kota:"Magelang", umk:2467488, industri:20403, tenaga:59469},
+    {kab_kota:"Pati", umk:2332350, industri:7423, tenaga:114172},
+    {kab_kota:"Pekalongan", umk:2486654, industri:1836, tenaga:85642},
+    {kab_kota:"Pemalang", umk:2296140, industri:1760, tenaga:74635},
+    {kab_kota:"Purbalingga", umk:2338283, industri:2717, tenaga:112660},
+    {kab_kota:"Purworejo", umk:2265938, industri:38691, tenaga:49903},
+    {kab_kota:"Rembang", umk:2236169, industri:3630, tenaga:48910},
+    {kab_kota:"Semarang", umk:2750136, industri:5524, tenaga:383983},
+    {kab_kota:"Sragen", umk:2182200, industri:13822, tenaga:36113},
+    {kab_kota:"Sukoharjo", umk:2359488, industri:11631, tenaga:192435},
+    {kab_kota:"Tegal", umk:2333586, industri:3445, tenaga:95665},
+    {kab_kota:"Temanggung", umk:2246850, industri:3254, tenaga:46419},
+    {kab_kota:"Wonogiri", umk:2180588, industri:6006, tenaga:51655},
+    {kab_kota:"Wonosobo", umk:2299521, industri:20738, tenaga:25238}
+];
+
+const angka = n => n.toLocaleString("id-ID");
+const rupiah = n => "Rp " + angka(n);
+
+const KOLOM = {
+    umk:      { judul: "Data UMK Kabupaten/Kota", nama: "UMK", format: rupiah },
+    industri: { judul: "Data Jumlah Industri", nama: "Jumlah Industri", format: angka },
+    tenaga:   { judul: "Data Jumlah Tenaga Kerja", nama: "Tenaga Kerja", format: angka }
+};
+
+const searchWilayah = document.getElementById("searchWilayah");
+const pilihData = document.getElementById("pilihData");
+
+function tampilkanData() {
+    const kata = searchWilayah.value.toLowerCase().trim();
+    const pilihan = pilihData.value;
+    // Sebelum memilih, hanya nama kabupaten/kota yang tampil
+    const dipilih = pilihan ? [pilihan] : [];
+    const hasil = DATA.filter(d => d.kab_kota.toLowerCase().includes(kata));
+
+    document.getElementById("tableTitle").textContent =
+        pilihan ? KOLOM[pilihan].judul : "Data Kabupaten/Kota";
+
+    document.getElementById("tableHead").innerHTML =
+        "<tr><th>No.</th><th>Kabupaten / Kota</th>" +
+        dipilih.map(k => `<th>${KOLOM[k].nama}</th>`).join("") +
+        "</tr>";
+
+    document.getElementById("tableBody").innerHTML = hasil.map((d, i) => {
+        const jenis = d.kab_kota.startsWith("Kota ") ? "Kota" : "Kabupaten";
+        const nilai = dipilih.map(k => `<td>${KOLOM[k].format(d[k])}</td>`).join("");
+
+        return `<tr>
+            <td><span class="dt-nomor">${i + 1}</span></td>
+            <td><strong>${d.kab_kota}</strong><small class="${jenis.toLowerCase()}">${jenis}</small></td>
+            ${nilai}
+        </tr>`;
+    }).join("") || '<tr><td colspan="3" class="dt-kosong">Wilayah tidak ditemukan.</td></tr>';
+
+    document.getElementById("dataCount").textContent =
+        `${hasil.length} dari ${DATA.length} wilayah`;
+}
+
+pilihData.addEventListener("change", tampilkanData);
+searchWilayah.addEventListener("input", tampilkanData);
+tampilkanData();
+</script>
+
+<script src="../js/main.js"></script>
+
+</body>
+</html>
